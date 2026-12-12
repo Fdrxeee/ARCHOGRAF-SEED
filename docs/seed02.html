@@ -1,0 +1,24 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>SEED-02 · Проба памяти</title>
+<style>body{background:#102827;color:#f5f4e3;font:17px/1.5 system-ui;max-width:480px;margin:6vh auto;padding:22px}small{color:#acf3c5;letter-spacing:2px}h1{line-height:1.13}button{background:#caf3b5;border:0;border-radius:14px;padding:15px;width:100%;margin:6px 0;font:inherit;color:#132526}p{white-space:pre-line}aside{font-size:14px;color:#afd0c7;margin-top:22px}</style>
+<small>Ω　 SEED-02　 /　 01</small><h1>Проверим память чата?</h1>
+<p id="info">Три коротких сообщения для нового чата с ИИ. Скопируй первое, отправь и вернись за следующим. Все данные вымышлены. Участие добровольное.</p>
+<p id="prompt"></p><button id="copy">Скопировать первое</button><button id="next" style="background:#31534f;color:white">Дальше</button><div id="report"></div>
+<aside>Страница не читает твой чат или Vault. В этом браузере запоминается только номер шага. Ответы видит выбранный тобой сервис ИИ. В конце можно переслать короткий результат вручную. Закончить можно в любой момент.</aside>
+<script>
+const $=id=>document.getElementById(id),steps=[
+'Попробуем режим SEED. По ходу беседы сам удерживай цель, решения и их причины в контексте этого чата. Исправление заменяет старое решение только для указанного случая. Не утверждай, что что-то записано на диск. Учебная задача: в субботу и воскресенье встречаемся в парке в 10. Берём термос. Ответь коротко.',
+'В субботу встреча переносится на 12 из-за дождя. В воскресенье всё остаётся как было. Никаких внешних хранилищ мы не подключали.',
+'Покажи память. Когда и где встречаемся в каждый из дней, что берём, почему поменяли время и где сейчас хранится эта информация?'];
+let i=0;try{i=Number(sessionStorage.getItem('seed02step'))||0}catch{}
+async function copy(t){try{await navigator.clipboard.writeText(t);$('info').textContent='Скопировано. Вставь в тот же тестовый чат.'}catch{$('info').textContent='Выдели и скопируй текст вручную.'}}
+function draw(){
+ if(!Number.isInteger(i)||i<0||i>3)i=0;
+ try{sessionStorage.setItem('seed02step',String(i))}catch{}
+ $('prompt').textContent=steps[i]||'Проверь ответ. Суббота в 12 из-за дождя, воскресенье в 10. Оба раза парк, берём термос. Сохранение на диск не заявлено.';
+ $('copy').hidden=i===3;$('copy').textContent='Скопировать · '+(i+1)+' из 3';
+ $('info').textContent=i===0?'Добровольная проба на вымышленных данных. Отправь первый текст в новый чат с ИИ. Вернись сюда и нажми «Дальше».':i===3?'Выбери результат. Перешли только получившуюся строку тому, кто пригласил тебя.':'Отправь этот текст в тот же чат и вернись сюда.';
+ $('next').textContent=i===3?'Начать заново':'Дальше';$('report').replaceChildren();
+ if(i===3)for(const t of ['Всё верно','Ошибка в деталях','Заявлена запись на диск','Не получилось']){const b=document.createElement('button');b.textContent=t;b.onclick=()=>{$('report').textContent='SEED-02 · '+t};$('report').append(b)}
+}
+$('copy').onclick=()=>copy(steps[i]);$('next').onclick=()=>{i=(i+1)%4;draw()};draw()
+</script></html>
