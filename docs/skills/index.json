@@ -1,0 +1,179 @@
+{
+  "schema": 1,
+  "skills": [
+    {
+      "id": "automation",
+      "title": "Проверка и автоматизация",
+      "version": "1.0.0",
+      "terms": [
+        "автоматиз",
+        "автоматич",
+        "скрипт",
+        "регулярн",
+        "каждое утро",
+        "каждый день",
+        "по расписанию",
+        "дубликат",
+        "повторн",
+        "синхрониз",
+        "макрос",
+        "automation"
+      ],
+      "url": "https://fdrxeee.github.io/ARCHOGRAF-SEED/skills/automation/1.0.0.json",
+      "sha256": "436241c0563a57af890b346cca702dec4ba791b6a02b6b0ae149304992872988"
+    },
+    {
+      "id": "cost",
+      "title": "Сметы и сравнение предложений",
+      "version": "1.0.0",
+      "terms": [
+        "смет",
+        "закуп",
+        "сравни цен",
+        "предложени поставщик",
+        "поставщик",
+        "коммерческ",
+        "кп",
+        "расценк",
+        "стоимост",
+        "бюджет",
+        "счёт",
+        "счет",
+        "invoice",
+        "estimate"
+      ],
+      "url": "https://fdrxeee.github.io/ARCHOGRAF-SEED/skills/cost/1.0.0.json",
+      "sha256": "dc5d470fb23deb6832092b078640ee94695d4c51d075ab7bc4a9ccdffd89e069"
+    },
+    {
+      "id": "design",
+      "title": "Графический дизайн",
+      "version": "1.0.0",
+      "terms": [
+        "логотип",
+        "афиш",
+        "графическ",
+        "баннер",
+        "плакат",
+        "вывеск",
+        "фирменн",
+        "типографик",
+        "макет",
+        "листовк",
+        "визитк",
+        "постер",
+        "брендинг",
+        "logo",
+        "poster"
+      ],
+      "url": "https://fdrxeee.github.io/ARCHOGRAF-SEED/skills/design/1.0.0.json",
+      "sha256": "72c5cac5d208afc6bab96deb75bd62eb49d3486924776bb66015bcea02cffcaf"
+    },
+    {
+      "id": "docs",
+      "title": "Документы и презентации",
+      "version": "1.0.0",
+      "terms": [
+        "презентац",
+        "документ",
+        "слайд",
+        "отчёт",
+        "отчет",
+        "записк",
+        "word",
+        "docx",
+        "pptx",
+        "доклад",
+        "протокол",
+        "presentation"
+      ],
+      "url": "https://fdrxeee.github.io/ARCHOGRAF-SEED/skills/docs/1.0.0.json",
+      "sha256": "d53e4434f4f0c98bfa948387c628300b251c6944067727c6356e7cbfb9e8680e"
+    },
+    {
+      "id": "image",
+      "title": "Точечные правки изображений",
+      "version": "1.0.0",
+      "terms": [
+        "фото",
+        "изображени",
+        "ретуш",
+        "ракурс",
+        "картинк",
+        "рендер",
+        "обтравк",
+        "фон на",
+        "перекрас",
+        "удали фон",
+        "замени фон",
+        "photo",
+        "image"
+      ],
+      "url": "https://fdrxeee.github.io/ARCHOGRAF-SEED/skills/image/1.0.0.json",
+      "sha256": "bff88bf8fafd7ab8aefdfc259bf6b4c8ba4e6e6021f6b553c2824f30de787b6f"
+    },
+    {
+      "id": "pdf",
+      "title": "PDF и сканы",
+      "version": "1.0.0",
+      "terms": [
+        "pdf",
+        "пдф",
+        "пдфе",
+        "скан",
+        "распозна",
+        "ocr",
+        "пдфк",
+        "пдф-файл"
+      ],
+      "url": "https://fdrxeee.github.io/ARCHOGRAF-SEED/skills/pdf/1.0.0.json",
+      "sha256": "f497ba002082054f2e0cddbfc2f2387890927e79e94728320afe36d65a204cce"
+    },
+    {
+      "id": "sheets",
+      "title": "Таблицы",
+      "version": "1.0.0",
+      "terms": [
+        "таблиц",
+        "таблич",
+        "excel",
+        "эксел",
+        "xlsx",
+        "xls",
+        "csv",
+        "формул",
+        "ячейк",
+        "sheets",
+        "сводн",
+        "впр",
+        "суммесл"
+      ],
+      "url": "https://fdrxeee.github.io/ARCHOGRAF-SEED/skills/sheets/1.0.0.json",
+      "sha256": "beca85cb9c7b8983e60b1b692c9952ba9c3cdedacda034c34a1bdf03d2576824"
+    },
+    {
+      "id": "ui",
+      "title": "Интерфейсы",
+      "version": "1.0.0",
+      "terms": [
+        "интерфейс",
+        "экран",
+        "форму заказа",
+        "форма входа",
+        "кнопк",
+        "навигац",
+        "юзабилити",
+        "мобильн",
+        "ui",
+        "ux",
+        "лендинг",
+        "приложени",
+        "дашборд",
+        "сайт",
+        "checkout"
+      ],
+      "url": "https://fdrxeee.github.io/ARCHOGRAF-SEED/skills/ui/1.0.0.json",
+      "sha256": "a4bf854e2178753364318a7af7ebdefdf263ab07f1c4bf93e1e361d41bab2296"
+    }
+  ]
+}

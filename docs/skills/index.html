@@ -1,0 +1,38 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'">
+<title>Рабочие приёмы · 4SOM1</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f6f3eb;color:#172c29;font:17px/1.5 system-ui,sans-serif}main{max-width:510px;margin:auto;padding:6vh 24px}header{font-weight:800;letter-spacing:3px}i{display:inline-block;background:#c43a25;width:10px;height:10px;border-radius:50%}h1{font:normal clamp(38px,9vw,54px)/1.07 Georgia,serif;letter-spacing:-1px;margin:9vh 0 24px}button{border:none;background:#173f39;color:white;width:100%;border-radius:16px;padding:18px;font:inherit;font-weight:600;cursor:pointer}button:disabled{opacity:.6}small,footer{font-size:14px;color:#49615b}footer{margin-top:42px;border-top:1px solid #c8c8bc;padding-top:16px}a{color:inherit}textarea{width:100%;height:130px}#msg{font-weight:600}summary{cursor:pointer;padding:12px 0}</style>
+<style>main{max-width:740px;padding:32px 20px}h1{margin:40px 0 16px}input{width:100%;padding:16px;border:1px solid #81928c;border-radius:12px;background:white;font:inherit;color:inherit}article{padding:18px 0;border-top:1px solid #c8c8bc}summary{font-weight:650}h2{font-size:21px;margin:6px 0}article p{margin:4px 0 14px}small{display:block}button{font-size:15px;width:auto;padding:12px;margin:6px 0}details details{background:#e8e8db;padding:0 12px;border-radius:10px}label{display:block;margin:26px 0 8px}</style>
+<main><header>4SOM1<i></i></header><h1>Рабочие приёмы</h1>
+<p>Опиши задачу или выбери пример. Поиск работает в этом браузере.</p>
+<label for="q">Что нужно сделать?</label>
+<input id="q" type="search" autocomplete="off" placeholder="Например, сверить счёт в PDF с Excel">
+<button id="try">Попробовать пример</button> <button class="alt" id="clear">Все приёмы</button>
+<p id="status" role="status">Загружаю библиотеку…</p><section id="results"></section>
+<footer><a href="../start/">Получить SEED</a> · <a href="../methods.html">Скопировать все приёмы для ИИ</a></footer></main>
+<script src="match.js"></script><script>
+const el=id=>document.getElementById(id);
+function tag(parent,type,text){const n=document.createElement(type);n.textContent=text;parent.append(n);return n}
+async function load(){
+ const index=await (await fetch('index.json',{cache:'no-store'})).json();
+ const cards=await Promise.all(index.skills.map(async r=>{
+ const response=await fetch(r.id+'/'+r.version+'.json'),bytes=await response.arrayBuffer();
+ const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))).map(n=>n.toString(16).padStart(2,'0')).join('');
+ if(digest!==r.sha256)throw Error();
+ return JSON.parse(new TextDecoder().decode(bytes))
+ }));
+ function show(){
+ const q=el('q').value.trim(),rows=q?matchSkills(q,cards):cards;
+ el('status').textContent=rows.length?'Найдено приёмов · '+rows.length:'Совпадений нет. Попробуй другое описание или открой все приёмы.';
+ const out=el('results');out.replaceChildren();
+ for(const r of rows){
+ const a=tag(out,'article','');tag(a,'small','v'+r.version);tag(a,'h2',r.title);tag(a,'p',r.method);
+ const d=tag(a,'details','');tag(d,'summary','Пример и самопроверка');
+ tag(d,'strong',r.example);tag(d,'p',r.solution);tag(d,'strong','Задание');tag(d,'p',r.test);
+ const c=tag(d,'details','');tag(c,'summary','Сверить ответ');tag(c,'p',r.expected);
+ tag(d,'p',r.limit);
+ }}
+ el('q').oninput=show;el('try').onclick=()=>{el('q').value='Сверить счёт в PDF с Excel';show()};el('clear').onclick=()=>{el('q').value='';show()};show()
+}
+load().catch(()=>el('status').textContent='Не удалось проверить библиотеку. Обнови страницу или открой встроенные приёмы ниже.')
+</script></html>
