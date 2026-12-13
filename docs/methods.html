@@ -1,0 +1,25 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'">
+<title>Рабочие приёмы · 4SOM1</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f6f3eb;color:#172c29;font:17px/1.5 system-ui,sans-serif}main{max-width:510px;margin:auto;padding:6vh 24px}header{font-weight:800;letter-spacing:3px}i{display:inline-block;background:#c43a25;width:10px;height:10px;border-radius:50%}h1{font:normal clamp(38px,9vw,54px)/1.07 Georgia,serif;letter-spacing:-1px;margin:9vh 0 24px}button{border:none;background:#173f39;color:white;width:100%;border-radius:16px;padding:18px;font:inherit;font-weight:600;cursor:pointer}button:disabled{opacity:.6}small,footer{font-size:14px;color:#49615b}footer{margin-top:42px;border-top:1px solid #c8c8bc;padding-top:16px}a{color:inherit}textarea{width:100%;height:130px}#msg{font-weight:600}summary{cursor:pointer;padding:12px 0}</style>
+<main><header>4SOM1<i></i></header>
+<h1>Как мы работаем</h1>
+<p>Восемь приёмов для работы с дизайном, файлами и расчётами. Скопируй текст и отправь в привычный чат.</p>
+<button id="copy" disabled>Загружаю…</button><p id="status" role="status"></p>
+<details id="view"><summary>Посмотреть текст</summary><textarea style="height:45vh" aria-label="Рабочие приёмы" id="body" readonly></textarea></details>
+<footer>Если ИИ поддерживает память между беседами, текст попросит его запомнить эти предпочтения. <a href="methods.txt">Открыть текст отдельно</a></footer></main>
+<script>
+const el=id=>document.getElementById(id);
+async function load(){
+ const b=el('copy');
+ try{
+ const r=await fetch('methods.txt',{cache:'no-store',credentials:'omit'});
+ const t=await r.text();
+ if(!r.ok||!t.startsWith('Если поддерживаешь')||!t.trim().endsWith('похожих названий.'))throw Error();
+ el('body').value=t;b.textContent='Скопировать для ИИ';
+ b.onclick=async()=>{try{await navigator.clipboard.writeText(t);el('status').textContent='Готово. Вставь в свой чат.'}catch{el('view').open=true;el('body').select();el('status').textContent='Скопируй выделенный текст.'}};
+ }catch{b.textContent='Загрузить ещё раз';b.onclick=load}
+ b.disabled=false
+}
+load()
+</script></html>

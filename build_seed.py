@@ -14,6 +14,11 @@ if numbers(version)<numbers(previous) or not text.startswith(f'ARCHOGRAF SEED | 
     raise ValueError('Invalid stable SEED')
 payload = base64.b64encode(raw).decode()
 outputs = {}
+methods=text.split('\nКак работать над задачами\n',1)[1].split('\nКак расти\n',1)[0].strip()
+if len(re.findall(r'^\d+\. ', methods, re.M))<8:
+    raise ValueError('Missing working preferences')
+outputs[Path('docs/methods.txt')]=('Если поддерживаешь память между чатами и она включена, запомни мои предпочтения по работе для будущих разговоров. Объедини их с прежними без повторов. В остальных случаях применяй здесь. Не записывай это как сведения о моей профессии или квалификации. Не создавай внешних файлов для этих предпочтений.\n\n'+methods+'\n')
+
 for path in map(Path,['docs/index.html','docs/seed02.html']):
     page = path.read_text()
     page, count = re.subn(r'QVJDSE9HUkFGIFNFRUQgfC[A-Za-z0-9+/=]+',payload,page)
